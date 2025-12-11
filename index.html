@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8" />
+    <title>Fiszka OPI – Wiedza ogólna służby</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --bg: #020617;
+            --bg-card: #0b1120;
+            --bg-card-hover: #111827;
+            --accent: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.18);
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --border: #1f2937;
+            --danger: #ef4444;
+            --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.55);
+            --radius-xl: 18px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #0f172a 0, #020617 55%);
+            color: var(--text);
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 32px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .header {
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            justify-content: space-between;
+        }
+
+        .title-block {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            font-size: 11px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #22c55e;
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.8);
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .search-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.15), transparent 65%);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .field {
+            position: relative;
+            flex: 2 1 260px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 10px 12px 9px 32px;
+            border-radius: 999px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .field input::placeholder {
+            color: #6b7280;
+        }
+
+        .field-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .chips {
+            display: flex;
+            flex: 3 1 280px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(75, 85, 99, 0.9);
+            background: rgba(15, 23, 42, 0.96);
+            font-size: 11px;
+            cursor: pointer;
+            color: var(--muted);
+            transition: 0.16s ease background, 0.16s ease border, 0.16s ease color, 0.16s ease transform;
+        }
+
+        .chip:hover {
+            transform: translateY(-1px);
+        }
+
+        .chip.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--text);
+        }
+
+        .stats {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .stats strong {
+            color: var(--accent);
+        }
+
+        .grid {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.99));
+            padding: 12px 14px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.16s ease transform, 0.16s ease box-shadow, 0.16s ease background, 0.16s ease border-color;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            background: var(--bg-card-hover);
+            border-color: rgba(59, 130, 246, 0.75);
+            box-shadow: 0 22px 45px rgba(15, 23, 42, 0.9);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .card-tag {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(75, 85, 99, 0.9);
+            white-space: nowrap;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card-body {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #6b7280;
+            border-top: 1px dashed rgba(55, 65, 81, 0.8);
+            padding-top: 6px;
+        }
+
+        .pill {
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(75, 85, 99, 0.9);
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .answer {
+            margin-top: 6px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.97);
+            border: 1px dashed rgba(55, 65, 81, 0.9);
+            font-size: 12px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .answer strong {
+            color: var(--accent);
+        }
+
+        .card.open .answer {
+            display: block;
+        }
+
+        .card.open .card-footer span:first-child::before {
+            content: "Ukryj odpowiedź";
+        }
+
+        .card:not(.open) .card-footer span:first-child::before {
+            content: "Pokaż odpowiedź";
+        }
+
+        .no-results {
+            margin-top: 20px;
+            padding: 12px 14px;
+            border-radius: var(--radius-xl);
+            border: 1px dashed rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.88);
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 600px) {
+            .page { padding: 20px 10px; }
+            .header { gap: 8px; }
+            h1 { font-size: 20px; }
+            .search-panel { padding: 12px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <main class="container">
+        <header class="header">
+            <div class="title-block">
+                <span class="badge">
+                    <span class="badge-dot"></span>
+                    FISZKA OPI · WIEDZA OGÓLNA SŁUŻBY
+                </span>
+                <h1>Fiszka OPI – szybka powtórka do służby</h1>
+                <p class="subtitle">
+                    Kliknij kartę, aby rozwinąć odpowiedź. Użyj wyszukiwarki lub kategorii, żeby szybko znaleźć zagadnienie.
+                </p>
+            </div>
+        </header>
+
+        <section class="search-panel">
+            <div class="search-row">
+                <div class="field">
+                    <span class="field-icon">🔍</span>
+                    <input
+                        id="searchInput"
+                        type="text"
+                        placeholder="Szukaj po pytaniu, odpowiedzi lub haśle (np. 'art. 11', 'środki przymusu', 'prawa zatrzymanego')"
+                    />
+                </div>
+
+                <div class="chips">
+                    <button class="chip active" data-category="all">Wszystko</button>
+                    <button class="chip" data-category="spb">Środki przymusu bezpośredniego</button>
+                    <button class="chip" data-category="bron">Broń palna</button>
+                    <button class="chip" data-category="procedury">Procedury / po użyciu</button>
+                    <button class="chip" data-category="zatrzymanie">Zatrzymanie / KPK</button>
+                    <button class="chip" data-category="kw">Wykroczenia / imprezy masowe</button>
+                    <button class="chip" data-category="mandat">Mandat karny</button>
+                    <button class="chip" data-category="zarzadzenia">Zarządzenia / wytyczne</button>
+                    <button class="chip" data-category="prawa-zatrzymanego">Prawa zatrzymanego</button>
+                    <button class="chip" data-category="nieletni">Nieletni / PID</button>
+                    <button class="chip" data-category="nietrzezwosc">Nietrzeźwość / izba</button>
+                </div>
+            </div>
+
+            <div class="stats" id="stats">
+                Pokazano <strong>0</strong> kart.
+            </div>
+        </section>
+
+        <section class="grid" id="cardsContainer">
+            <!-- ====================== ŚPB – ŚRODKI PRZYMUSU ====================== -->
+            <article class="card" data-category="spb">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Kiedy można użyć środków przymusu bezpośredniego? (art. 11)</p>
+                        <span class="card-tag">Środki przymusu bezpośredniego</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: W jakich sytuacjach, zgodnie z art. 11 ustawy, można użyć lub wykorzystać środki przymusu bezpośredniego?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – główne przesłanki (art. 11):</strong><br />
+                    ŚPB można użyć m.in. w celu:<br />
+                    1)	Wyegzekwowanie wymaganego prawem zachowania zgodnego z wydanym poleceniem przez uprawnionego funkcjonariusza;<br />
+                    2) 	Odparcia bezpośredniego, bezprawnego zamachu na życie, zdrowie lub wolność uprawnionego lub innej osoby;<br />
+                    3)	Przeciwdziałania czynnościom zmierzającym bezpośrednio do zamachu na życie, zdrowie lub wolność uprawnionego lub innej osoby;<br />
+                    4)	Przeciwdziałanie naruszenia porządku lub bezpieczeństwa publicznego;<br />
+                    5)	Przeciwdziałanie bezpośredniemu zamachowi na ochraniane przez uprawnionego obszary, obiekty lub urządzenia;<br />
+                    6)	Ochrona porządku lub bezpieczeństwa na obszarach lub obiektach chronionych przez uprawnionego;<br />
+                    7)	Przeciwdziałania zamachowi na nienaruszalność granicy państwowej w rozumieniu art. 1 ustawy z dnia 12 października 1990 r. o ochronie granicy państwowej;<br />
+                    8)	Przeciwdziałania niszczeniu mienia;<br />
+                    9)	Zapewnienia bezpieczeństwa konwoju lub doprowadzenia;<br />
+                    10)	Ujęcia osoby, udaremnienia jej ucieczki lub pościgu, za tą osobą;<br />
+                    11)	Zatrzymanie osoby, udaremnienia jej ucieczki lub pościgu, za tą osobą;<br />
+					12)	Pokonania biernego oporu;<br />
+					13)	Pokonania czynnego oporu;<br />
+					14)	Przeciwdziałanie czynnością zmierzającym do autoagresji;<br />
+                    15)	Zniszczenia albo unieruchomienia bezzałogowego statku powietrznego albo przejęcia kontroli nad jego lotem, w przypadkach o których mowa w art. 156 ze ust. 1 ustawy z dnia 3 lipca 2002 r. – Prawo Lotnicze.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Podstawa: art. 11 ustawy o ŚPB i broni palnej</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="spb">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Czy zawsze trzeba wzywać do zachowania zgodnego z prawem przed użyciem ŚPB?</p>
+                        <span class="card-tag">ŚPB · zasady i zakazy</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jaki jest generalny obowiązek poprzedzający użycie ŚPB i kiedy można od niego odstąpić?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    Co do zasady, przed użyciem ŚPB należy:<br />
+                    • wezwać osobę do zachowania się zgodnie z prawem oraz<br />
+                    • uprzedzić o zamiarze użycia tych środków.<br /><br />
+                    <strong>Wyjątki – można odstąpić od wezwania i uprzedzenia, gdy:</strong><br />
+                    1) występuje bezpośrednie zagrożenie życia, zdrowia lub wolności uprawnionego lub innej osoby; albo<br />
+                    2) zwłoka groziłaby niebezpieczeństwem dla dobra chronionego prawem, a ŚPB używa się prewencyjnie.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Zasada + wyjątki</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="spb">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Zasady ogólne użycia ŚPB – proporcjonalność i odstąpienie</p>
+                        <span class="card-tag">ŚPB · zasady ogólne</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie są ogólne zasady użycia lub wykorzystania ŚPB?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    • Używa się ich tylko w zakresie <strong>niezbędnym</strong> do osiągnięcia celu.<br />
+                    • Środek dobieramy <strong>proporcjonalnie do stopnia zagrożenia</strong>, wybierając ten o możliwie jak najmniejszej dolegliwości.<br />
+                    • ŚPB i broń palną stosuje się w sposób wyrządzający możliwie najmniejszą szkodę.<br />
+                    • Od użycia lub wykorzystania ŚPB / broni palnej <strong>należy odstąpić</strong>, gdy cel został osiągnięty.<br />
+                    • Policjant zachowuje <strong>szczególną ostrożność</strong>, biorąc pod uwagę właściwości środka i związane z nim ryzyko dla życia/zdrowia.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Proporcjonalność · minimalna szkodliwość</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="spb">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Osoby szczególnie chronione – jakie ŚPB można stosować?</p>
+                        <span class="card-tag">ŚPB · osoby wrażliwe</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie ograniczenia obowiązują przy użyciu ŚPB wobec kobiet w ciąży, dzieci do 13 lat i osób z widoczną niepełnosprawnością?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    • Wobec kobiet o widocznej ciąży, osób, których wygląd wskazuje na wiek do 13 lat, oraz osób o widocznej niepełnosprawności policjant może co do zasady użyć <strongwyłącznie siły fizycznej w postaci technik obezwładnienia</strong>.<br /><br />
+                    • Jeżeli zachodzi konieczność odparcia bezpośredniego, bezprawnego zamachu na życie lub zdrowie, a sama siła fizyczna jest niewystarczająca lub niemożliwa, można użyć innych ŚPB lub broni palnej, ale z uwzględnieniem właściwości tych środków oraz stanu osoby.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Ograniczenia przy ŚPB</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="spb">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Pałka służbowa – kiedy nie wolno jej stosować?</p>
+                        <span class="card-tag">ŚPB · pałka służbowa</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Wobec kogo nie stosuje się pałki służbowej oraz jakie są strefy zakazane przy zadawaniu uderzeń?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – zakaz stosowania pałki:</strong><br />
+                    Pałki służbowej nie stosuje się wobec osób, wobec których użyto:<br />
+                    • kajdanek, kaftana bezpieczeństwa, pasa obezwładniającego, siatki obezwładniającej;<br />
+                    • osób obezwładnionych przy użyciu środków elektrycznych (z wyjątkiem dźwigni transportowych pałką).<br /><br />
+                    <strong>Strefy, w które co do zasady nie zadaje się uderzeń/pchnięć:</strong><br />
+                    • głowa, szyja, brzuch;<br />
+                    • nieumięśnione i szczególnie wrażliwe części ciała.<br />
+                    Wyjątek: odparcie zamachu bezpośrednio zagrażającego życiu lub zdrowiu.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Zakazy przy pałce</span>
+                </footer>
+            </article>
+
+            <!-- ====================== BROŃ PALNA ====================== -->
+            <article class="card" data-category="bron">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Kiedy wolno użyć broni palnej? (art. 45 – przesłanki główne)</p>
+                        <span class="card-tag">Broń palna · użycie</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie są najważniejsze przypadki dopuszczalności użycia broni palnej według art. 45?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – przykładowe kluczowe przesłanki:</strong><br />
+                    1a) Konieczności odparcia bezpośredniego, bezprawnego zamachu na życie, zdrowie lub wolność uprawnionego lub innej osoby albo konieczność przeciwdziałania czynnościom zmierzającym do takiego zamachu<br />
+                    1b) Konieczność odparcia bezpośredniego, bezprawnego zamachu na ważne obiekty, urządzenia lub obszary albo konieczność przeciwdziałania czynnościom zmierzającym bezpośrednio do takiego zamachu<br />
+                    1c) Konieczność odparcia bezpośredniego, bezprawnego zamachu na mienie, które stwarza jednocześnie bezpośrednie zagrożenie życia, zdrowia lub wolności uprawnionego lub innej osoby, albo konieczność przeciwdziałania czynnościom zmierzającym bezpośrednio do takiego zamachu<br />
+                    1d) Konieczność odparcia bezpośredniego, bezprawnego zamachu na nienaruszalność granicy państwowej przez osobę, która wymusza przekroczenie granicy państwowej przy użyciu pojazdu, broni palnej lub innego niebezpiecznego przedmiotu albo działa w inny sposób bezpośrednio zagrażający życiu, zdrowiu lub wolności uprawnionego lub innej osoby lub wspólnie z inną osobą, która posługuje się taką bronią, przedmiotem lub sposobem<br />
+                    2a) Konieczność przeciwstawienia się osobie niepodporządkowującej się wezwaniu do natychmiastowego porzucenia broni, materiału wybuchowego lub innego niebezpiecznego przedmiotu, którego użycie może zagrozić życiu, zdrowiu lub wolności uprawnionego lub innej osoby<br />
+                    2b) Konieczność przeciwstawienia się osobie która usiłuje bezprawnie odebrać bron palną uprawnionemu lub innej osobie uprawnionej do jej posiadania<br />
+					3a) Bezpośredni pościg za osobą, wobec której użycie broni palnej było dopuszczalne w przypadkach określonych w pkt. 1 lit. a-d i pkt 2<br />
+					3b) Bezpośredni pościg za osobą wobec której istnieje uzasadnione podejrzenie że popełniła przestępstwo, o którym mowa w:<br />
+						-	art. 115 § 20 KK – przestępstwo o charakterze terrorystycznym<br />
+						-	art. 148 KK – zabójstwo<br />
+						-	art. 156 § 1 KK – ciężki uszczerbek na zdrowiu<br />
+						-	art. 163 KK - sprowadzenie zagrożenia powszechnie niebezpiecznego<br />
+						-	art. 164 KK - sprawdzenie bezpośredniego niebezpieczeństwa zdarzenia <br />
+						-	art. 165 KK – sprowadzenie stanów powszechnie niebezpiecznych dla życia lub zdrowia<br />
+						-	art. 197 KK – zgwałcenie lub wymuszenie czynności seksualnej<br />
+						-	art. 252 KK – wzięcie zakładnika<br />
+						-	art. 280 KK – rozbój <br />
+						-	art. 281 KK – kradzież rozbójnicza<br />
+						-	art. 282 KK – wymuszenie rozbójnicze <br />
+							Ustawy z dnia 6 czerwca 1997 r. – Kodeks Karny<br />
+					4a) Konieczność ujęcia osoby:<br />
+						-	art. 115 § 20 KK – przestępstwo o charakterze terrorystycznym<br />
+						-	art. 148 KK – zabójstwo<br />
+						-	art. 156 § 1 KK – ciężki uszczerbek na zdrowiu<br />
+						-	art. 163 KK - sprowadzenie zagrożenia powszechnie niebezpiecznego<br />
+						-	art. 164 KK - sprawdzenie bezpośredniego niebezpieczeństwa zdarzenia <br />
+						-	art. 165 KK – sprowadzenie stanów powszechnie niebezpiecznych dla życia lub zdrowia<br />
+						-	art. 197 KK – zgwałcenie lub wymuszenie czynności seksualnej<br />
+						-	art. 252 KK – wzięcie zakładnika<br />
+						-	art. 280 KK – rozbój <br />
+						-	art. 281 KK – kradzież rozbójnicza<br />
+						-	art. 282 KK – wymuszenie rozbójnicze <br />
+							Ustawy z dnia 6 czerwca 1997 r. – Kodeks Karny<br />
+					4b) Konieczność ujęcia lub udaremnienia ucieczki osoby zatrzymanej, tymczasowo aresztowanej lub odbywającej karę pozbawienia wolności lub osoby, wobec której zarządzono zatrzymanie i doprowadzenie celem odbycia kary pozbawienia wolności jeżeli:<br />
+					-	ucieczka tej osoby stwarza zagrożenie życia, zdrowia uprawnionego lub innej osoby<br />
+					-	istnieje uzasadnione podejrzenie, że osoba ta może użyć materiałów wybuchowych, broni palnej lub innego niebezpiecznego przedmiotu<br />
+					-	pozbawienie wolności nastąpiło lub ma nastąpić w związku z uzasadnionym podejrzeniem lub stwierdzeniem popełnienia przestępstwa o którym mowa w<br />
+						-	art. 115 § 20 KK – przestępstwo o charakterze terrorystycznym<br />
+						-	art. 148 KK – zabójstwo<br />
+						-	art. 156 § 1 KK – ciężki uszczerbek na zdrowiu<br />
+						-	art. 163 KK - sprowadzenie zagrożenia powszechnie niebezpiecznego<br />
+						-	art. 164 KK - sprawdzenie bezpośredniego niebezpieczeństwa zdarzenia <br />
+						-	art. 165 KK – sprowadzenie stanów powszechnie niebezpiecznych dla życia lub zdrowia<br />
+						-	art. 197 KK – zgwałcenie lub wymuszenie czynności seksualnej<br />
+						-	art. 252 KK – wzięcie zakładnika<br />
+						-	art. 280 KK – rozbój <br />
+						-	art. 281 KK – kradzież rozbójnicza<br />
+						-	art. 282 KK – wymuszenie rozbójnicze <br />
+							Ustawy z dnia 6 czerwca 1997 r. – Kodeks Karny<br />
+					4c) Konieczność ujęcia lub udaremnienie ucieczki osoby zatrzymanej, pozbawionej wolności w związku z uzasadnionym podejrzeniem lub stwierdzeniem popełnienia lub przygotowania do popełnienia przestępstwa o którym mowa w:<br />
+					-	art. 5 ust. 1 pkt. 2 ustawy z dnia 25 maja 2002 r. o Agencji Bezpieczeństwa Wewnętrznego oraz Agencji Wywiadu ( Dz. U. z 2004 r. poz. 812, 1222, 1562, 1684, 1871 oraz z 2025r. poz. 179)<br />
+					-	art. 2 ust. 1 pkt. 1 ustawy z dnia 9 czerwca 2006 r. o Centralnym Biurze Antykorupcyjnym (Dz. U. z 2024 r. poz. 184, 1222, 1871 oraz z 2025 r. poz. 179)<br />
+					-	art. 5 ust. 1 pkt. 1 ustawy z dnia 9 czerwca 2006 r. o służbie Kontrwywiadu Wojskowego oraz Służbie Wywiadu Wojskowego (Dz. U. z 2024 r. poz. 1405 oraz z 2025 r. poz. 179)<br />
+					5) Konieczność udaremnienia ucieczki osoby pozbawionej wolności z aresztu śledczego lub zakładu karnego oraz osoby konwojowanej lub doprowadzonej, a także pościgu za tą osobą.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Podstawa: art. 45</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="bron">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Wykorzystanie broni palnej (art. 47) – do jakich celów?</p>
+                        <span class="card-tag">Broń palna · wykorzystanie</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Do jakich działań można wykorzystać broń palną, niekoniecznie strzelając do osoby?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – przykładowe przypadki z art. 47:</strong><br />
+                    Broń palną można wykorzystać m.in. do:<br />
+                    • zatrzymania pojazdu stwarzającego zagrożenie dla życia, zdrowia lub ważnych obiektów;<br />
+                    • pokonania przeszkody uniemożliwiającej ujęcie osoby lub ratowanie życia, zdrowia, mienia;<br />
+                    • zaalarmowania lub wezwania pomocy (strzał sygnałowy w bezpiecznym kierunku);<br />
+                    • neutralizacji przedmiotów lub urządzeń grożących wybuchem;<br />
+                    • unieszkodliwienia zwierzęcia, którego zachowanie stwarza bezpośrednie zagrożenie;<br />
+                    • oddania strzału ostrzegawczego;<br />
+                    • zniszczenia/unieruchomienia bezzałogowego statku powietrznego w sytuacjach wskazanych w ustawie.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Podstawa: art. 47</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="bron">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Broń jako środek ostateczny</p>
+                        <span class="card-tag">Broń palna · zasada ultima ratio</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Kiedy wolno sięgnąć po broń palną w relacji do ŚPB?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    Broń palną <strong>używa się lub wykorzystuje wyłącznie</strong>, gdy:<br />
+                    • użycie lub wykorzystanie innych środków przymusu bezpośredniego okazało się niewystarczające <em>albo</em><br />
+                    • z uwagi na okoliczności zdarzenia nie jest możliwe.<br /><br />
+                    Podejmując decyzję o użyciu broni, policjant ma obowiązek postępować ze <strong>szczególną rozwagą</strong> i traktować ją jako <strong>środek ostateczny</strong>.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Ultima ratio</span>
+                </footer>
+            </article>
+
+            <!-- ====================== PROCEDURY PO UŻYCIU ŚPB / BRONI ====================== -->
+            <article class="card" data-category="procedury">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Obowiązek udzielenia pomocy po użyciu ŚPB lub broni</p>
+                        <span class="card-tag">Procedury · pierwsza pomoc</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie obowiązki ma policjant, gdy w wyniku użycia ŚPB lub broni doszło do zranienia albo zagrożenia życia?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    • Policjant niezwłocznie udziela pierwszej pomocy osobie poszkodowanej, a w razie potrzeby zapewnia kwalifikowaną pierwszą pomoc lub medyczne czynności ratunkowe.<br />
+                    • Może odstąpić od osobistego udzielania pierwszej pomocy tylko wtedy, gdy:<br />
+                    – groziłoby to życiu, zdrowiu lub bezpieczeństwu policjanta/innych osób,<br />
+                    – wymagałoby zaniechania czynności ochronnych (np. konwój, ochrona obiektu),<br />
+                    – pomoc osobie została już zapewniona przez inne uprawnione podmioty.<br /><br />
+                    • Nawet przy odstąpieniu od pierwszej pomocy, policjant musi zapewnić wezwanie odpowiednich służb medycznych. W przypadku kobiety ciężarnej nie może odstąpić od zapewnienia medycznych czynności ratunkowych.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Po użyciu ŚPB / broni</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="procedury">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Zabezpieczenie miejsca zdarzenia po użyciu ŚPB lub broni</p>
+                        <span class="card-tag">Procedury · miejsce zdarzenia</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Co musi zrobić policjant po użyciu ŚPB lub broni, gdy doszło do zranienia, śmierci lub zniszczenia mienia?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – podstawowe czynności:</strong><br />
+                    • zabezpiecza miejsce zdarzenia (także przed dostępem osób postronnych);<br />
+                    • ustala świadków zdarzenia;<br />
+                    • powiadamia właściwego przełożonego lub dyżurnego jednostki.<br /><br />
+                    Od tych czynności można odstąpić <strong>tylko</strong>, jeśli ich podjęcie zagrażałoby życiu, zdrowiu lub bezpieczeństwu policjanta/innych osób albo wymagałoby zaniechania niezbędnych czynności ochronnych – do czasu ustania zagrożenia.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Zabezpieczenie miejsca</span>
+                </footer>
+            </article>
+
+            <!-- ====================== ZATRZYMANIE / KPK ====================== -->
+            <article class="card" data-category="zatrzymanie">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Przesłanki zatrzymania z art. 244 KPK</p>
+                        <span class="card-tag">KPK · zatrzymanie</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Kiedy policjant może zatrzymać osobę na podstawie art. 244 KPK?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – główne przesłanki:</strong><br />
+                    • istnieje uzasadnione <strong>przypuszczenie popełnienia przestępstwa</strong> przez daną osobę;<br />
+                    oraz występuje jedna z okoliczności:<br />
+                    • obawa ucieczki lub ukrycia się osoby;<br />
+                    • obawa zatarcia śladów przestępstwa;<br />
+                    • brak możliwości ustalenia tożsamości;<br />
+                    • zachodzą przesłanki do przeprowadzenia postępowania w trybie przyspieszonym.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Art. 244 KPK</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="zatrzymanie">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Postępowanie przyspieszone – kiedy stosujemy?</p>
+                        <span class="card-tag">KPK · postępowanie przyspieszone</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Wobec kogo policjant może stosować postępowanie przyspieszone?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – przykładowe przypadki:</strong><br />
+                    • wobec osób <strong>bez stałego miejsca zamieszkania/pobytu</strong>, jeśli istnieje obawa, że w zwykłym trybie rozpoznanie sprawy będzie niemożliwe lub znacznie utrudnione;<br />
+                    • wobec osób <strong>czasowo przebywających w RP</strong> – przy takich samych obawach co do zwykłego trybu;<br />
+                    • wobec sprawców wykroczenia z art. 66b KW (niestosowanie się do nakazów/zakazów przy przemocy domowej);<br />
+                    • wobec sprawców wybranych wykroczeń związanych z imprezami masowymi (np. art. 50, 50a, 51, 52a, 124, 143 KW).
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Postępowanie przyspieszone</span>
+                </footer>
+            </article>
+
+            <!-- ====================== WYKROCZENIA / IMPREZY MASOWE ====================== -->
+            <article class="card" data-category="kw">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Art. 50 i 50a KW – zbiegowisko i niebezpieczne przedmioty</p>
+                        <span class="card-tag">KW · porządek publiczny</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Co przewidują art. 50 i 50a Kodeksu wykroczeń?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – skrót:</strong><br />
+                    • <strong>Art. 50 KW:</strong> Kto nie opuszcza zbiegowiska publicznego pomimo wezwania właściwego organu – podlega karze aresztu albo grzywny.<br /><br />
+                    • <strong>Art. 50a KW:</strong> dotyczy posiadania noża, maczety lub podobnie niebezpiecznego przedmiotu w miejscu publicznym, gdy okoliczności wskazują zamiar użycia go do popełnienia przestępstwa, oraz posiadania takich przedmiotów/wyrobów pirotechnicznych przez uczestników przejazdu na imprezę masową. Przewiduje surowe sankcje (areszt, ograniczenie wolności, grzywna min. 3000 zł) i przepadek przedmiotów.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Art. 50, 50a KW</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="kw">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Art. 51 KW – zakłócanie porządku i spoczynku nocnego</p>
+                        <span class="card-tag">KW · zakłócanie spokoju</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Co penalizuje art. 51 KW i jakie są kwalifikowane formy tego wykroczenia?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – skrót:</strong><br />
+                    • <strong>§ 1:</strong> krzykiem, hałasem, alarmem lub innym wybrykiem zakłócanie spokoju, porządku publicznego, spoczynku nocnego lub wywołanie zgorszenia w miejscu publicznym – kara aresztu, ograniczenia wolności lub grzywny.<br />
+                    • <strong>§ 2:</strong> zaostrzenie odpowiedzialności, gdy czyn ma charakter chuligański albo sprawca jest pod wpływem alkoholu/środków odurzających itp.<br />
+                    • <strong>§ 3:</strong> karalne jest podżeganie i pomocnictwo.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Art. 51 KW</span>
+                </footer>
+            </article>
+
+            <!-- ====================== MANDAT KARNY ====================== -->
+            <article class="card" data-category="mandat">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Przesłanki ujemne do wystawienia mandatu karnego</p>
+                        <span class="card-tag">Mandat karny</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Kiedy policjant nie może zakończyć sprawy mandatem karnym?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – przesłanki ujemne:</strong><br />
+                    • sprawca jest <strong>nieletni</strong> (poniżej 17 lat);<br />
+                    • czyn nie stanowi wykroczenia (brak znamion, brak ustawowej podstawy);<br />
+                    • sprawca <strong>odmawia przyjęcia mandatu</strong> – wtedy sprawa trafia na drogę sądową.<br /><br />
+                    W takich przypadkach policjant nie kończy sprawy mandatem, lecz kieruje wniosek o ukaranie lub stosuje inne właściwe środki.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Mandat – kiedy nie?</span>
+                </footer>
+            </article>
+
+            <!-- ====================== ZARZĄDZENIA / WYTYCZNE ====================== -->
+            <article class="card" data-category="zarzadzenia">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Jakie akty wewnętrzne Policji warto znać z tej fiszki?</p>
+                        <span class="card-tag">Zarządzenia i wytyczne</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie najważniejsze zarządzenia i wytyczne Komendanta Głównego Policji wymieniono w fiszce?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – przykładowe akty:</strong><br />
+                    • Zarządzenie nr 2 KGP z 15.01.2024 r. – w sprawie wyszkolenia strzeleckiego policjantów;<br />
+                    • Zarządzenie nr 1 KGP z 04.01.2023 r. – w sprawie regulaminu musztry w Policji;<br />
+                    • Zarządzenie nr 360 KGP z 26.03.2009 r. – konwoje i doprowadzenia;<br />
+                    • Zarządzenie nr 805 KGP z 31.12.2003 r. – zasady etyki zawodowej policjanta;<br />
+                    • Zarządzenie nr 30 KGP z 16.12.2013 r. – organizacja hierarchiczna w Policji;<br />
+                    • Zarządzenie nr 30 KGP z 22.09.2017 r. – pełnienie służby na drogach;<br />
+                    • Zarządzenie nr 22 KGP z 01.07.2025 r. – ceremoniał policyjny;<br />
+                    • Zarządzenie nr 768 KGP z 14.08.2007 r. – służba patrolowa i koordynacja działań prewencyjnych;<br />
+                    • Wytyczne nr 2 KGP z 26.06.2007 r. – notatniki służbowe;<br />
+                    • Zarządzenie nr 68 Prezesa Rady Ministrów z 18.11.2025 r. – wprowadzenie trzeciego stopnia alarmowego CHARLIE/CHARLIE-CRP.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Akty wewnętrzne</span>
+                </footer>
+            </article>
+
+            <!-- ====================== PRAWA OSOBY ZATRZYMANEJ ====================== -->
+            <article class="card" data-category="prawa-zatrzymanego">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Top 5 praw osoby zatrzymanej</p>
+                        <span class="card-tag">Prawa zatrzymanego · przegląd</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie są najważniejsze prawa osoby zatrzymanej wg fiszki?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – 5 kluczowych praw:</strong><br />
+                    1. Prawo do pomocy medycznej.<br />
+                    2. Prawo do kontaktu z adwokatem/radcą prawnym.<br />
+                    3. Prawo do informacji o przyczynie zatrzymania.<br />
+                    4. Prawo do zażalenia do sądu na legalność, zasadność i prawidłowość zatrzymania.<br />
+                    5. Prawo do zażalenia do prokuratora na sposób przeprowadzenia czynności (art. 15 ust. 7 UoP).
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Prawa zatrzymanego</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="prawa-zatrzymanego">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Prawo do informacji o przyczynie zatrzymania (art. 244 § 2 KPK)</p>
+                        <span class="card-tag">Prawa zatrzymanego · informacja</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Co musi usłyszeć zatrzymany zgodnie z art. 244 § 2 KPK?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    Zatrzymanego należy <strong>natychmiast poinformować</strong> o:<br />
+                    • przyczynach zatrzymania;<br />
+                    • przysługujących mu prawach – w tym o prawie do obrońcy, tłumacza (jeśli nie zna języka polskiego), złożenia albo odmowy złożenia oświadczenia, otrzymania odpisu protokołu zatrzymania, dostępu do pierwszej pomocy medycznej, prawach z art. 245, 246 § 1, 612 § 2 oraz o treści art. 248 § 1–2 KPK.<br />
+                    Zatrzymanego należy także wysłuchać.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Art. 244 § 2 KPK</span>
+                </footer>
+            </article>
+
+            <!-- ====================== NIELETNI / PID ====================== -->
+            <article class="card" data-category="nieletni">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Kiedy Policja może umieścić nieletniego w policyjnej izbie dziecka?</p>
+                        <span class="card-tag">Nieletni · PID</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie są przesłanki zatrzymania nieletniego i umieszczenia go w PID?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    Policja może zatrzymać i umieścić nieletniego w PID, gdy:<br />
+                    • istnieje uzasadnione przypuszczenie, że dopuścił się przestępstwa lub przestępstwa skarbowego <strong>oraz</strong><br />
+                    • zachodzi uzasadniona obawa ucieczki, ukrycia się albo zatarcia śladów czynu karalnego <strong>albo</strong><br />
+                    • nie można ustalić tożsamości nieletniego.<br /><br />
+                    W fiszce opisano też szczegółowo obowiązki pouczeń, sporządzenia protokołu oraz zawiadomień sądu rodzinnego i rodziców/opiekunów.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Zatrzymanie nieletniego</span>
+                </footer>
+            </article>
+
+            <article class="card" data-category="nieletni">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Prawa nieletniego zatrzymanego i umieszczonego w PID</p>
+                        <span class="card-tag">Nieletni · prawa</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie podstawowe prawa ma zatrzymany nieletni według fiszki?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź – przykładowe prawa:</strong><br />
+                    • prawo do natychmiastowej informacji o przyczynie zatrzymania oraz o przysługujących prawach;<br />
+                    • prawo do złożenia oświadczenia do protokołu i otrzymania kopii protokołu zatrzymania;<br />
+                    • prawo do kontaktu z rodzicem, opiekunem lub obrońcą i bezpośredniej rozmowy z nimi;<br />
+                    • prawo do dostępu do niezbędnej pomocy medycznej;<br />
+                    • prawo do kontaktu z obrońcą bez udziału osób trzecich;<br />
+                    • prawo do niezwłocznego przesłuchania;<br />
+                    • prawo do zwolnienia po spełnieniu przesłanek (np. upływ terminów 24h/24h lub ustanie przyczyn zatrzymania).
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Prawa nieletniego</span>
+                </footer>
+            </article>
+
+            <!-- ====================== NIETRZEŹWOŚĆ / IZBA WYTRZEŹWIEŃ ====================== -->
+            <article class="card" data-category="nietrzezwosc">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">Kiedy można doprowadzić osobę do izby wytrzeźwień lub jednostki Policji?</p>
+                        <span class="card-tag">Nietrzeźwość · doprowadzenie</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: Jakie zachowania osób w stanie nietrzeźwości uzasadniają doprowadzenie do izby wytrzeźwień / placówki / jednostki Policji?
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    Osoby w stanie nietrzeźwości mogą zostać doprowadzone do izby wytrzeźwień, placówki lub jednostki Policji, jeśli swoim zachowaniem:<br />
+                    • dają powód do <strong>zgorszenia</strong> w miejscu publicznym lub zakładzie pracy;<br />
+                    • znajdują się w okolicznościach <strong>zagrażających ich życiu lub zdrowiu</strong>;<br />
+                    • <strong>zagrażają życiu lub zdrowiu innych osób</strong>.<br /><br />
+                    O przyjęciu do izby lub zatrzymaniu w jednostce Policji zawiadamia się niezwłocznie:<br />
+                    • w przypadku małoletnich – rodziców/opiekunów oraz sąd opiekuńczy;<br />
+                    • w przypadku innych osób – na ich żądanie, wskazane przez nie osoby.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Izba wytrzeźwień</span>
+                </footer>
+            </article>
+
+            <!-- ====================== WZÓR DO DALSZEGO UZUPEŁNIANIA ====================== -->
+            <!--
+            Aby dodać kolejną fiszkę, skopiuj ten szablon i zmień treść oraz data-category:
+
+            <article class="card" data-category="spb">
+                <header class="card-header">
+                    <div>
+                        <p class="card-title">TU KRÓTKI TYTUŁ PYTANIA</p>
+                        <span class="card-tag">TU KRÓTKA ETYKIETA DZIAŁU</span>
+                    </div>
+                </header>
+                <div class="card-body">
+                    Pytanie: TU PEŁNE PYTANIE.
+                </div>
+                <div class="answer">
+                    <strong>Odpowiedź:</strong><br />
+                    TU ODPOWIEDŹ – MOŻESZ WYPUNKTOWAĆ WAŻNE ELEMENTY.
+                </div>
+                <footer class="card-footer">
+                    <span></span>
+                    <span class="pill">Opis działu / podstawa prawna</span>
+                </footer>
+            </article>
+            -->
+        </section>
+
+        <div class="no-results" id="noResults" style="display: none;">
+            Brak kart spełniających kryteria wyszukiwania. Spróbuj inne hasło lub zmień kategorię.
+        </div>
+    </main>
+</div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const cardsContainer = document.getElementById('cardsContainer');
+    const stats = document.getElementById('stats');
+    const noResults = document.getElementById('noResults');
+    const chips = document.querySelectorAll('.chip');
+
+    function updateView() {
+        const query = searchInput.value.toLowerCase().trim();
+        const activeChip = document.querySelector('.chip.active');
+        const category = activeChip ? activeChip.dataset.category : 'all';
+
+        const cards = Array.from(cardsContainer.querySelectorAll('.card'));
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cardCategory = card.dataset.category || 'all';
+            const text = card.innerText.toLowerCase();
+
+            const categoryMatch = category === 'all' || cardCategory === category;
+            const textMatch = !query || text.includes(query);
+
+            if (categoryMatch && textMatch) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        stats.innerHTML = `Pokazano <strong>${visibleCount}</strong> kart.`;
+        noResults.style.display = visibleCount === 0 ? '' : 'none';
+    }
+
+    searchInput.addEventListener('input', updateView);
+
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chips.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            updateView();
+        });
+    });
+
+    cardsContainer.addEventListener('click', (e) => {
+        const card = e.target.closest('.card');
+        if (!card) return;
+        card.classList.toggle('open');
+    });
+
+    // inicjalne przeliczenie
+    updateView();
+</script>
+</body>
+</html>
